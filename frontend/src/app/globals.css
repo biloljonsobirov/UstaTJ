@@ -1,0 +1,106 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --color-primary: #0b1f3a;
+  --color-accent: #0284c7;
+  --color-sky: #38bdf8;
+  --color-background: #f8fafc;
+  --color-foreground: #0f172a;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --duration-press: 140ms;
+  --duration-hover: 180ms;
+  --duration-ui: 220ms;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+#how {
+  scroll-margin-top: 88px;
+}
+
+body {
+  color: var(--color-foreground);
+  background: var(--color-background);
+  min-height: 100dvh;
+}
+
+.btn {
+  transition:
+    transform var(--duration-press) var(--ease-out),
+    background-color var(--duration-hover) var(--ease-out),
+    box-shadow var(--duration-hover) var(--ease-out),
+    border-color var(--duration-hover) var(--ease-out),
+    color var(--duration-hover) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn:hover:not(:disabled) {
+    transform: scale(1.02);
+  }
+}
+
+.btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.card-motion {
+  transition:
+    transform var(--duration-ui) var(--ease-out),
+    box-shadow var(--duration-ui) var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .card-motion:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 18px 40px rgba(11, 31, 58, 0.12);
+  }
+
+  .card-motion:hover .card-photo {
+    transform: scale(1.05);
+  }
+}
+
+.card-photo {
+  transition: transform 280ms var(--ease-out);
+}
+
+.nav-link {
+  position: relative;
+  transition: color var(--duration-hover) var(--ease-out);
+}
+
+.nav-link[data-active="true"]::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -8px;
+  height: 2px;
+  border-radius: 999px;
+  background: #0284c7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .btn:hover:not(:disabled),
+  .btn:active:not(:disabled),
+  .card-motion:hover,
+  .card-motion:hover .card-photo {
+    transform: none;
+  }
+}
